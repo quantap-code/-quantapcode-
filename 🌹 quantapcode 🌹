@@ -1,0 +1,88 @@
+-- 🌹 Menu Trong Suốt - Quantapcode 🌹
+local Players = game:GetService("Players")
+local lp = Players.LocalPlayer
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui", lp:WaitForChild("PlayerGui"))
+gui.Name = "QuantapcodeHub"
+
+-- Main Frame (Trong suốt)
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 450, 0, 450)
+main.Position = UDim2.new(0.5, -225, 0.5, -225)
+main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+main.BackgroundTransparency = 0.3
+main.Active = true
+main.Draggable = true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,15)
+
+-- Title
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1,0,0,50)
+title.Text = "🌹 Quantapcode Hub 🌹"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.BackgroundTransparency = 0.2
+title.BackgroundColor3 = Color3.fromRGB(50,50,50)
+title.BorderSizePixel = 0
+Instance.new("UICorner", title).CornerRadius = UDim.new(0,10)
+
+-- Content
+local content = Instance.new("Frame", main)
+content.Size = UDim2.new(1,0,1,-50)
+content.Position = UDim2.new(0,0,0,50)
+content.BackgroundColor3 = Color3.fromRGB(45,45,45)
+content.BackgroundTransparency = 0.4
+Instance.new("UICorner", content).CornerRadius = UDim.new(0,10)
+
+-- Notify function
+local function notify(msg)
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "🌹 Quantapcode",
+        Text = msg,
+        Duration = 3
+    })
+end
+
+-- Button tạo nhanh
+local yPos = 10
+local function createButton(name, link)
+    local btn = Instance.new("TextButton", content)
+    btn.Size = UDim2.new(1,-20,0,40)
+    btn.Position = UDim2.new(0,10,0,yPos)
+    btn.Text = name
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 18
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.BackgroundColor3 = Color3.fromRGB(80,80,80)
+    btn.BackgroundTransparency = 0.3
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,10)
+
+    btn.MouseButton1Click:Connect(function()
+        notify("Đang tải: "..name)
+        loadstring(game:HttpGet(link))()
+    end)
+    yPos = yPos + 50
+    return btn
+end
+
+-- 👉 Thêm nút với TÊN + LINK
+createButton("🍹 Mirinda", "https://pastefy.app/TnWWJ4NS/raw")
+createButton("🍋 Lemon", "https://pastefy.app/J3oDjwQ5/raw")
+
+-- Nút mở/tắt menu 🌹
+local toggleBtn = Instance.new("TextButton", gui)
+toggleBtn.Size = UDim2.new(0,50,0,50)
+toggleBtn.Position = UDim2.new(0,10,0,10)
+toggleBtn.Text = "🌹"
+toggleBtn.Font = Enum.Font.GothamBold
+toggleBtn.TextSize = 28
+toggleBtn.TextColor3 = Color3.fromRGB(255,255,255)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(50,50,50)
+toggleBtn.BackgroundTransparency = 0.2
+Instance.new("UICorner", toggleBtn).CornerRadius = UDim.new(0,10)
+
+toggleBtn.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
